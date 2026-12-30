@@ -1,0 +1,116 @@
+
+.intro-wrapper {
+  min-height: 75vh;
+  padding: 70px 20px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(229,9,20,0.15), transparent 45%),
+    linear-gradient(145deg, #0d0f12, #171a20);
+}
+
+.intro-wrapper::before,
+.intro-wrapper::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.intro-wrapper::before {
+  width: 480px;
+  height: 480px;
+  top: -280px;
+  right: -100px;
+}
+
+.intro-wrapper::after {
+  width: 350px;
+  height: 350px;
+  bottom: -220px;
+  left: -100px;
+}
+
+.intro-card {
+  width: min(100%, 850px);
+  padding: clamp(35px, 7vw, 75px);
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  background: linear-gradient(145deg, #1d2028, #15171d);
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  box-shadow: 0 25px 70px rgba(0,0,0,0.35);
+  animation: introRise 0.8s ease both;
+}
+
+.intro-card h1 {
+  color: #fff;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+}
+
+.intro-card h1::after {
+  content: "";
+  display: block;
+  width: 55px;
+  height: 4px;
+  margin: 22px auto;
+  background: var(--red);
+  border-radius: 5px;
+}
+
+.intro-card p {
+  max-width: 570px;
+  margin: 0 auto 25px;
+  color: #a1a1aa;
+  font-size: 1.08rem;
+  line-height: 1.8;
+}
+
+.intro-card .btn {
+  min-width: 155px;
+  padding: 13px 30px;
+  color: #fff;
+  background: var(--red);
+  border: 1px solid var(--red);
+  border-radius: 10px;
+  font-weight: 700;
+  transition: 0.3s ease;
+}
+
+.intro-card .btn:hover {
+  background: var(--red-hover);
+  border-color: var(--red-hover);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(229,9,20,0.2);
+}
+
+@keyframes introRise {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width:600px) {
+  .intro-wrapper {
+    min-height: 70vh;
+    padding: 40px 15px;
+  }
+
+  .intro-card {
+    padding: 38px 22px;
+    border-radius: 18px;
+  }
+}
